@@ -20,7 +20,7 @@ Almost everything lives in **`lib/data.ts`** — edit it and push; Vercel redepl
 |---|---|
 | Name, headline, rotating roles, intro | `profile` |
 | Email, WhatsApp, Instagram, Facebook, GitHub | `contact` |
-| Featured projects (PGC LMS, DEA Okara) | `featured` — screenshots in `public/shots/` |
+| Featured projects (PGC LMS, DEA Okara, UCP Okara Attendance) | `featured` — screenshots in `public/shots/` |
 | Other software / teaching portals | `moreSoftware`, `teaching` |
 | DEA / leadership text, government platforms | `leadership`, `govPlatforms` |
 | Skills, experience timeline, education, research | `skills`, `timeline`, `education`, `research` |
