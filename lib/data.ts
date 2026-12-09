@@ -232,7 +232,7 @@ export const govPlatforms = [
 export const leadership = [
   {
     title: "Planning & Development",
-    text: "As Assistant Director (Planning & Development, additional charge) at the Office of the Chief Executive Officer, District Education Authority Okara — supporting planning, data and reporting for schools across the district.",
+    text: "Working in the Planning & Development branch at the Office of the Chief Executive Officer, District Education Authority Okara — managing district operations and supporting planning, data and reporting for schools across the district.",
   },
   {
     title: "District reporting automation",
@@ -276,9 +276,9 @@ export type TimelineItem = { period: string; role: string; org: string; text: st
 export const timeline: TimelineItem[] = [
   {
     period: "Sep 2026 — Present",
-    role: "Assistant Director (P&D) — Additional Charge",
+    role: "Planning & Development Branch",
     org: "Office of the CEO, District Education Authority Okara",
-    text: "Planning, development and district-level education reporting; digital reporting workflows for schools.",
+    text: "Managing district operations, planning and district-level education reporting; digital reporting workflows for schools.",
     kind: "admin",
   },
   {

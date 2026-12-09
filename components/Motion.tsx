@@ -86,8 +86,20 @@ export default function Motion() {
       const hs = pinEl?.querySelector<HTMLElement>("[data-hscroll]");
       const track = pinEl?.querySelector<HTMLElement>("[data-hscroll-track]");
       if (pinEl && hs && track && fine) {
-        const mm = gsap.matchMedia();
-        mm.add("(min-width: 1024px)", () => {
+        const bar = pinEl.querySelector<HTMLElement>("[data-hscroll-bar]");
+        let tween: gsap.core.Tween | null = null;
+        let pinned = false;
+
+        // Decides between the pinned sideways row and the plain grid, and (re)builds the pin.
+        // Runs again when the window is resized, because whether the row fits depends on the height.
+        const setupPin = () => {
+          tween?.scrollTrigger?.kill(true);
+          tween?.kill();
+          tween = null;
+          gsap.set(track, { x: 0 });
+          pinEl.classList.remove("hs-pinned", "hs-tight");
+          pinned = false;
+          if (innerWidth < 1024) return;
           const fits = () => pinEl.offsetHeight <= innerHeight - 96;
           pinEl.classList.add("hs-pinned");
           if (!fits()) pinEl.classList.add("hs-tight");
@@ -95,9 +107,9 @@ export default function Motion() {
             pinEl.classList.remove("hs-pinned", "hs-tight");
             return;
           }
+          pinned = true;
           const dist = () => Math.max(0, track.scrollWidth - hs.clientWidth);
-          const bar = pinEl.querySelector<HTMLElement>("[data-hscroll-bar]");
-          gsap.to(track, {
+          tween = gsap.to(track, {
             x: () => -dist(),
             ease: "none",
             scrollTrigger: {
@@ -105,13 +117,46 @@ export default function Motion() {
               start: () => `top ${Math.max(92, (innerHeight - pinEl.offsetHeight) / 2)}px`,
               end: () => `+=${dist()}`,
               pin: true,
-              scrub: 0.5,
+              // Lenis already smooths the page scroll; a second scrub delay on top made the row lag
+              // behind the wheel and keep drifting after the section had unpinned.
+              scrub: true,
               invalidateOnRefresh: true,
               anticipatePin: 1,
+              refreshPriority: 1,
               onUpdate: (self) => bar && (bar.style.transform = `scaleX(${self.progress})`),
             },
           });
-          return () => pinEl.classList.remove("hs-pinned", "hs-tight");
+        };
+        setupPin();
+
+        // Sideways trackpad swipes and Shift + wheel move the pinned row too (Lenis only reads vertical wheel).
+        const onWheel = (e: WheelEvent) => {
+          if (!pinned || !tween?.scrollTrigger?.isActive) return;
+          const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+          if (Math.abs(dx) <= Math.abs(e.deltaY) && !e.shiftKey) return;
+          e.preventDefault();
+          lenis.scrollTo(lenis.targetScroll + dx);
+        };
+        pinEl.addEventListener("wheel", onWheel, { passive: false });
+        cleanups.push(() => pinEl.removeEventListener("wheel", onWheel));
+
+        let lastW = innerWidth;
+        let lastH = innerHeight;
+        let timer = 0;
+        on("resize", () => {
+          clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 80) return;
+            lastW = innerWidth;
+            lastH = innerHeight;
+            setupPin();
+            ScrollTrigger.refresh();
+          }, 200);
+        });
+        cleanups.push(() => {
+          clearTimeout(timer);
+          tween?.scrollTrigger?.kill(true);
+          pinEl.classList.remove("hs-pinned", "hs-tight");
         });
       }
 

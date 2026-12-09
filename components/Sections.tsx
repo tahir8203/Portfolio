@@ -297,10 +297,12 @@ export function Teaching() {
           </div>
         </div>
 
-        <div data-hscroll className="hscroll">
+        {/* The whole row fades in once. Cards are not revealed one by one: they slide in sideways, and a
+            per-card reveal left the incoming card blank or half-faded while it moved into view. */}
+        <div data-hscroll data-reveal className="hscroll" tabIndex={0} aria-label="Course portals — scroll sideways to see all courses">
           <div data-hscroll-track className="hs-track">
             {teaching.map((t, i) => (
-              <article data-reveal data-tilt key={t.title} className="hs-card group ring-glow glass overflow-hidden rounded-3xl">
+              <article data-tilt key={t.title} className="hs-card group ring-glow glass overflow-hidden rounded-3xl">
                 <div className="relative overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
