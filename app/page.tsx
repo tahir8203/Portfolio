@@ -7,6 +7,7 @@ import { fallbackRepos, type Repo } from "@/lib/data";
 
 // Repos shown first, in this order, when they are public. Others fill remaining slots by recent activity.
 const PINNED = [
+  "Web-Programming",
   "Applications-of-ICT",
   "Compiler-Construction",
   "ucp-university-lms-portal",
@@ -22,6 +23,7 @@ const PINNED = [
 
 // Most repos have no GitHub description; these fill the gap (a description set on GitHub wins).
 const DESCRIPTIONS: Record<string, string> = {
+  "Web-Programming": "Web Programming (CASE-2163) — 16 weeks, 95 lessons, every code line explained, live output and animations.",
   "Applications-of-ICT": "Animated ICT-1013 course for BS Psychology — 30 sessions, quizzes, exams and Watch mode.",
   "ucp-university-lms-portal": "University LMS with admin, teacher and student portals on Firebase.",
   "Artificial-Intelligence": "Interactive AI course portal — 16 lectures, assessments and AI labs.",

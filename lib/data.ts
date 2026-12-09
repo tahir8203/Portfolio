@@ -145,6 +145,14 @@ export const moreSoftware = [
 
 export const teaching = [
   {
+    title: "Web Programming",
+    text: "Complete 16-week course for BS Computer Science — HTML, CSS, JavaScript, PHP & MySQL, AJAX, cookies & sessions, OOP PHP, web services, HTML5, Bootstrap, Angular, REST APIs and Python. Every code example is explained line by line, with live output, a Type & Run animation and 26 concept animations.",
+    url: "https://tahir8203.github.io/Web-Programming/",
+    repo: "https://github.com/tahir8203/Web-Programming",
+    image: "/shots/wp.jpg",
+    tags: ["95 lessons", "26 animations", "Line-by-line code"],
+  },
+  {
     title: "Applications of ICT",
     text: "30 animated sessions for BS Psychology, plus midterm and final exam preparation — computer basics, productivity tools, ICT in education, health and finance, digital citizenship and ethics — with a Watch mode that plays each lecture like a video.",
     url: "https://applications-of-ict.vercel.app/",
@@ -309,6 +317,7 @@ export type Repo = { name: string; description: string | null; language: string 
 
 // Used if the GitHub API is unreachable at build time. Public repositories only.
 export const fallbackRepos: Repo[] = [
+  ["Web-Programming", "Web Programming course with line-by-line code", "JavaScript", "https://tahir8203.github.io/Web-Programming"],
   ["Applications-of-ICT", "Animated ICT course for BS Psychology", "HTML", "https://applications-of-ict.vercel.app"],
   ["ucp-university-lms-portal", "University LMS on Firebase", "JavaScript", "https://ucp-university-lms-portal.vercel.app"],
   ["Artificial-Intelligence", "Interactive AI learning portal", "HTML", "https://artificial-intelligence-lake.vercel.app"],
