@@ -188,7 +188,7 @@ export function Work() {
               Systems built for <span className="text-gradient">real institutions.</span>
             </>
           }
-          sub="Two platforms in daily use — one running a college's teaching and assessment, one connecting a district education office with its schools."
+          sub="Three platforms built for daily use — one running a college's teaching and assessment, one connecting a district education office with its schools, one tracking a university campus's attendance and leave."
         />
 
         <div className="space-y-8">

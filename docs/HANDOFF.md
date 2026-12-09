@@ -68,7 +68,7 @@ Build check: `npx tsc --noEmit` then `npx next build` (must end with `✓ Export
 
 - **Light theme by default** (Tahir asked for a white background); dark mode is a remembered toggle.
 - Skills have **no percentages** (avoid invented proficiency).
-- Private repos (PGC-LMS-Portal, dea-okara-school-reporting) are described from their READMEs only; the GitHub section shows **public repos only**.
+- Private repos (PGC-LMS-Portal, dea-okara-school-reporting, ucp-okara-attendance) are described from their READMEs only; the GitHub section shows **public repos only**.
 - The timetable screenshot was left out because it showed real staff names.
 - `vercel.json` must **not** set `outputDirectory` — Vercel's Next.js builder handles the static export (setting it broke the first preview).
 - Merging to `main` publishes the live site, so ask before merging.

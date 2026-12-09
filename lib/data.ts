@@ -112,6 +112,26 @@ export const featured: Project[] = [
     tags: ["Flutter", "Dart", "Firebase", "Firestore Rules", "Android", "Excel export"],
     accent: "violet",
   },
+  {
+    id: "ucp",
+    title: "UCP Okara Attendance & Leave Management",
+    kicker: "University of Central Punjab, Okara Campus · Android app + web portal",
+    url: "https://ucp-okara-attendance.pages.dev/",
+    image: "/shots/ucp.jpg",
+    problem:
+      "Attendance for about 700 weekly classes lived in paper registers, so nobody could see on the day which classes were unmarked, which students were falling short, or how many leaves a student had taken.",
+    features: [
+      "Timetable-driven marking — each teacher sees the class running now and only their own classes",
+      "Daily cut-off enforced on the server, with audited unlocks and a live dashboard of marked and missed classes",
+      "Student leave requests with approval, and an automatic warning-letter PDF at the fourth leave",
+      "Attendance register with a box per day, remarks, statistics and Excel / PDF / CSV export",
+      "Works offline on Android and syncs later; in-app updates without an app store",
+    ],
+    outcome:
+      "One Flutter codebase serving 80+ teachers and 1,100+ students on phone and browser, with role-based Firestore security rules deciding every read and write.",
+    tags: ["Flutter", "Dart", "Firebase", "Cloud Functions", "Firestore Rules", "Android", "Cloudflare Pages"],
+    accent: "cyan",
+  },
 ];
 
 export const moreSoftware = [
