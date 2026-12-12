@@ -34,8 +34,7 @@ function splitWords(el: HTMLElement) {
 
 /**
  * Global motion layer: Lenis smooth scrolling synced with GSAP ScrollTrigger, word-by-word
- * heading reveals, scroll reveals, stacking project cards, the pinned horizontal course
- * gallery, velocity-reactive marquees, magnetic buttons, card tilt and the cursor ring.
+ * heading reveals, scroll reveals, stacking project cards, velocity-reactive marquees, magnetic buttons, card tilt and the cursor ring.
  * Everything is skipped under reduced motion, where the page stays fully readable.
  */
 export default function Motion() {
@@ -81,40 +80,6 @@ export default function Motion() {
     fitStack();
 
     const ctx = gsap.context(() => {
-      // Pinned horizontal gallery. Created first so every trigger below it accounts for the pin spacing.
-      const pinEl = document.querySelector<HTMLElement>("[data-hscroll-pin]");
-      const hs = pinEl?.querySelector<HTMLElement>("[data-hscroll]");
-      const track = pinEl?.querySelector<HTMLElement>("[data-hscroll-track]");
-      if (pinEl && hs && track && fine) {
-        const mm = gsap.matchMedia();
-        mm.add("(min-width: 1024px)", () => {
-          const fits = () => pinEl.offsetHeight <= innerHeight - 96;
-          pinEl.classList.add("hs-pinned");
-          if (!fits()) pinEl.classList.add("hs-tight");
-          if (!fits()) {
-            pinEl.classList.remove("hs-pinned", "hs-tight");
-            return;
-          }
-          const dist = () => Math.max(0, track.scrollWidth - hs.clientWidth);
-          const bar = pinEl.querySelector<HTMLElement>("[data-hscroll-bar]");
-          gsap.to(track, {
-            x: () => -dist(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: pinEl,
-              start: () => `top ${Math.max(92, (innerHeight - pinEl.offsetHeight) / 2)}px`,
-              end: () => `+=${dist()}`,
-              pin: true,
-              scrub: 0.5,
-              invalidateOnRefresh: true,
-              anticipatePin: 1,
-              onUpdate: (self) => bar && (bar.style.transform = `scaleX(${self.progress})`),
-            },
-          });
-          return () => pinEl.classList.remove("hs-pinned", "hs-tight");
-        });
-      }
-
       gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
         splitWords(el);
         gsap.set(el.querySelectorAll(".wi"), { yPercent: 115 });

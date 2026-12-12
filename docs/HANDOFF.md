@@ -53,7 +53,7 @@ Build check: `npx tsc --noEmit` then `npx next build` (must end with `✓ Export
 ## 4. Verified facts (supplied or confirmed by Tahir — do not change without asking)
 
 - **10+ years** experience (the user's own figure; the old site said 9+).
-- **Assistant Director (Planning & Development) — additional charge**, Office of the CEO, DEA Okara — **Sep 2026 – present**.
+- **Planning & Development branch**, Office of the CEO, DEA Okara — **Sep 2026 – present**, managing district operations. Tahir asked (Dec 2026) that the site **not** use the title "Assistant Director (additional charge)"; describe the role as work in the P&D branch. LinkedIn still carried the old title at that point.
 - **Headmaster, Govt. Elementary School 53/2-L, Okara** — **Feb 2026 – present**.
 - **Lecturer, University of Central Punjab, Okara Campus** — Nov 2023 – present.
 - **Visiting Lecturer, University of Okara** — 2018 – Jun 2026 (LinkedIn: Jun 2018 – Jun 2026, part-time).
