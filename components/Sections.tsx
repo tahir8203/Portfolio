@@ -15,6 +15,7 @@ import {
   type Repo,
 } from "@/lib/data";
 import { GitHubIcon } from "./icons";
+import CourseGallery from "./CourseGallery";
 
 function Heading({ n, eyebrow, title, sub, compact }: { n: string; eyebrow: string; title: React.ReactNode; sub?: string; compact?: boolean }) {
   return (
@@ -275,8 +276,8 @@ export function Teaching() {
   return (
     <section id="teaching" className="relative py-28 sm:py-36">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-violet/[0.05] to-transparent" />
-      {/* Phones: swipe carousel. Desktop: pinned, scroll-driven gallery (grid fallback without motion). */}
-      <div data-hscroll-pin className="hs-pin">
+      {/* A sideways row on every screen: swipe, drag, arrow buttons or a sideways trackpad swipe. */}
+      <div className="hs-pin">
         <div className="hs-intro px-5 sm:px-6 lg:px-0">
           <Heading
             compact
@@ -289,18 +290,9 @@ export function Teaching() {
             }
             sub="I turn my university courses into interactive web portals — lectures, visual demonstrations, labs, quizzes and progress tracking — so students can learn at their own pace, on any device."
           />
-          <div className="hs-hint hidden items-center gap-3 text-xs tracking-[0.25em] text-muted uppercase">
-            <span className="relative h-px w-24 overflow-hidden bg-fg/15">
-              <span data-hscroll-bar className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-cyan to-violet" />
-            </span>
-            Keep scrolling <ArrowRight size={14} aria-hidden="true" />
-          </div>
         </div>
 
-        {/* The whole row fades in once. Cards are not revealed one by one: they slide in sideways, and a
-            per-card reveal left the incoming card blank or half-faded while it moved into view. */}
-        <div data-hscroll data-reveal className="hscroll" tabIndex={0} aria-label="Course portals — scroll sideways to see all courses">
-          <div data-hscroll-track className="hs-track">
+        <CourseGallery>
             {teaching.map((t, i) => (
               <article data-tilt key={t.title} className="hs-card group ring-glow glass overflow-hidden rounded-3xl">
                 <div className="relative overflow-hidden">
@@ -333,8 +325,7 @@ export function Teaching() {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
+        </CourseGallery>
       </div>
 
       <div className={wrap}>

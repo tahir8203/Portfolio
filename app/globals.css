@@ -383,15 +383,22 @@ body {
   top: calc(5.75rem + var(--i, 0) * 14px);
 }
 
-/* teaching gallery: swipe carousel on phones, two-column grid on desktop, pinned row when .hs-pinned */
+/* teaching gallery: one sideways row on every screen, moved by swipe, mouse drag, arrows or Shift + wheel */
 .hscroll {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
 .hscroll::-webkit-scrollbar {
   display: none;
+}
+.hscroll.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
 }
 .hs-track {
   display: flex;
@@ -402,69 +409,41 @@ body {
 .hs-card {
   flex: 0 0 auto;
   width: min(84vw, 400px);
-  scroll-snap-align: center;
+  scroll-snap-align: start;
+}
+.hs-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem 0;
 }
 @media (min-width: 1024px) {
   .hs-pin {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 2.5rem;
     padding-left: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
-    padding-right: max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
   }
   .hs-intro {
-    flex: 0 0 380px;
-    position: sticky;
-    top: 7rem;
+    flex: 0 0 360px;
   }
-  .hscroll {
+  .hs-gallery {
     flex: 1 1 0;
     min-width: 0;
-    overflow: visible;
+  }
+  .hscroll {
+    cursor: grab;
+    scroll-padding-inline: 0.25rem;
+    mask-image: linear-gradient(90deg, #000 88%, transparent);
   }
   .hs-track {
-    flex-wrap: wrap;
-    width: auto;
-    padding: 0;
+    padding: 1rem 4rem 1rem 0.25rem;
   }
   .hs-card {
-    width: calc(50% - 0.625rem);
+    width: 380px;
   }
-  /* pinned, scroll-driven mode */
-  .hs-pinned {
-    align-items: center;
-    padding-right: 0;
-  }
-  .hs-pinned .hs-intro {
-    position: static;
-  }
-  .hs-pinned .hs-hint {
-    display: flex;
-  }
-  .hs-pinned .hscroll {
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 5%, #000);
-  }
-  .hs-pinned .hs-track {
-    flex-wrap: nowrap;
-    width: max-content;
-    padding: 1rem 3rem 1rem 1.5rem;
-  }
-  .hs-pinned .hs-card {
-    width: 400px;
-  }
-  /* shorter screens: trim the card so the pinned row still fits */
-  .hs-tight .hs-card img {
-    aspect-ratio: 16 / 8;
-  }
-  .hs-tight .hs-card h3 + p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-  }
-  .hs-tight .hs-intro h2 + p {
-    font-size: 0.9rem;
+  .hs-controls {
+    padding-left: 0.25rem;
   }
 }
 
